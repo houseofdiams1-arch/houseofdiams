@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HouseofDiams — Etsy Listing Management Tool</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8D5A3;
+      --gold-dark: #8B6914;
+      --black: #0D0D0D;
+      --off-white: #F7F4EE;
+      --mid: #3A3530;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--off-white);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; letter-spacing: 0.15em;
+      color: var(--gold); text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 2.5rem; }
+    .nav-links a {
+      color: var(--gold-light); font-size: 0.78rem; letter-spacing: 0.12em;
+      text-decoration: none; text-transform: uppercase;
+      opacity: 0.7; transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 100%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.04) 0%, transparent 60%);
+    }
+    .hero::before {
+      content: '◆';
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      font-size: 42rem; opacity: 0.018; color: var(--gold);
+      pointer-events: none; user-select: none;
+      line-height: 1;
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.8rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--off-white);
+      animation: fadeUp 0.9s ease 0.1s both;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      max-width: 560px; margin: 2rem auto 0;
+      font-size: 1rem; line-height: 1.7; opacity: 0.6;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+    .hero-cta {
+      margin-top: 3rem;
+      display: inline-block;
+      padding: 0.85rem 2.5rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+      animation: fadeUp 1s ease 0.3s both;
+    }
+    .hero-cta:hover { background: var(--gold); color: var(--black); }
+
+    .diamond-divider {
+      text-align: center; padding: 1rem 0;
+      color: var(--gold); font-size: 0.7rem; letter-spacing: 0.4em;
+      opacity: 0.4;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+
+    .section-inner { max-width: 1080px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem; opacity: 0.8;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300; line-height: 1.15;
+      color: var(--off-white); margin-bottom: 1.5rem;
+    }
+    .section-body {
+      font-size: 0.95rem; line-height: 1.8; opacity: 0.65;
+      max-width: 680px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    #how-it-works { background: rgba(201,168,76,0.025); border-top: 1px solid rgba(201,168,76,0.08); border-bottom: 1px solid rgba(201,168,76,0.08); }
+
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 2rem; margin-top: 3.5rem;
+    }
+    .step {
+      padding: 2rem 1.8rem;
+      border: 1px solid rgba(201,168,76,0.12);
+      position: relative;
+      transition: border-color 0.3s;
+    }
+    .step:hover { border-color: rgba(201,168,76,0.35); }
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; font-weight: 300;
+      color: var(--gold); opacity: 0.25;
+      line-height: 1; margin-bottom: 1rem;
+    }
+    .step h3 {
+      font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold-light); margin-bottom: 0.7rem;
+    }
+    .step p { font-size: 0.88rem; line-height: 1.65; opacity: 0.55; }
+
+    /* ── FEATURES ── */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .feature-card {
+      padding: 2rem;
+      border-left: 2px solid rgba(201,168,76,0.2);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .feature-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.03); }
+    .feature-icon { font-size: 1.4rem; margin-bottom: 1rem; }
+    .feature-card h3 {
+      font-size: 0.88rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold-light); margin-bottom: 0.6rem;
+    }
+    .feature-card p { font-size: 0.88rem; line-height: 1.65; opacity: 0.55; }
+
+    /* ── COMPLIANCE ── */
+    #compliance { background: rgba(0,0,0,0.3); }
+    .compliance-list { margin-top: 2rem; list-style: none; }
+    .compliance-list li {
+      padding: 1rem 0; border-bottom: 1px solid rgba(201,168,76,0.08);
+      font-size: 0.9rem; line-height: 1.6; opacity: 0.6;
+      padding-left: 1.5rem; position: relative;
+    }
+    .compliance-list li::before {
+      content: '◆'; position: absolute; left: 0;
+      color: var(--gold); font-size: 0.5rem; top: 1.2rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: start; margin-top: 2rem;
+    }
+    @media (max-width: 700px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+    .about-stat { margin-bottom: 2rem; }
+    .about-stat .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; color: var(--gold); font-weight: 300;
+    }
+    .about-stat p { font-size: 0.85rem; opacity: 0.5; margin-top: 0.3rem; letter-spacing: 0.05em; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 3rem 2rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      font-size: 0.78rem; opacity: 0.35; letter-spacing: 0.08em;
+    }
+    footer a { color: var(--gold); opacity: 0.7; text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">HouseofDiams</div>
+    <div class="nav-links">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#features">Features</a>
+      <a href="#compliance">Compliance</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Etsy Shop Management Tool</p>
+    <h1>Listing automation<br />for <em>diamond</em> sellers</h1>
+    <p class="hero-sub">HouseofDiams is a private shop management tool that streamlines Etsy listing creation for loose lab-grown diamonds and fine jewelry — connecting directly to the Etsy API to create and manage draft listings.</p>
+    <a href="#how-it-works" class="hero-cta">See How It Works</a>
+  </section>
+
+  <div class="diamond-divider">◆ &nbsp;&nbsp; ◆ &nbsp;&nbsp; ◆</div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works">
+    <div class="section-inner">
+      <p class="section-label reveal">Process</p>
+      <h2 class="section-title reveal">From product photo<br />to Etsy draft in minutes</h2>
+      <p class="section-body reveal">This tool is built exclusively for the HouseofDiams Etsy shop. It automates the repetitive work of creating consistent, SEO-optimized diamond listings — without ever publishing anything without manual review.</p>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <h3>Upload & Specify</h3>
+          <p>Upload a product photo and enter the diamond specifications — carat, cut, color, clarity, certification number, and price.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <h3>Generate Listing</h3>
+          <p>The tool generates an SEO-optimized title, 13 Etsy tags, a full description, and a Pinterest caption based on the specs provided.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <h3>Quality Review</h3>
+          <p>Each listing is scored 1–10 for quality. High-scoring listings are sent to Etsy as drafts. Lower scores are flagged for manual review.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">04</div>
+          <h3>Draft on Etsy</h3>
+          <p>Approved listings are posted to the HouseofDiams Etsy shop as drafts only — never published automatically. The seller reviews and publishes manually.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-inner">
+      <p class="section-label reveal">Capabilities</p>
+      <h2 class="section-title reveal">Built for one shop,<br />one seller</h2>
+      <p class="section-body reveal">Every feature is designed around the specific needs of selling IGI-certified, CVD lab-grown loose diamonds on Etsy across the US, UK, Australia, and Canada markets.</p>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">💎</div>
+          <h3>Bulk Listing Tool</h3>
+          <p>Process up to 12 diamonds in a single batch. Each stone gets its own unique, specification-accurate listing with no copy-paste duplication.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">📋</div>
+          <h3>Draft-Only Publishing</h3>
+          <p>All listings created via the Etsy API are saved as drafts. No listing is ever published to the live shop without explicit seller approval.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔍</div>
+          <h3>SEO Optimization</h3>
+          <p>Titles are crafted to 125–140 characters with front-loaded keywords. All 13 tag slots are filled using buyer-intent research for diamond shoppers.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">📊</div>
+          <h3>Listing Log</h3>
+          <p>Every generated listing is logged to a Google Sheet for record-keeping — including the quality score, specs, and approval status.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🌐</div>
+          <h3>Market-Aware Descriptions</h3>
+          <p>Descriptions are tailored for buyers in the USA, UK, Australia, and Canada — using region-appropriate language and search terms.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔒</div>
+          <h3>Private Use Only</h3>
+          <p>This tool is not a third-party platform or public SaaS product. It is used exclusively by the owner of the HouseofDiams Etsy shop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLIANCE -->
+  <section id="compliance">
+    <div class="section-inner">
+      <p class="section-label reveal">Policy & Compliance</p>
+      <h2 class="section-title reveal">Built to comply with<br />Etsy's API Terms</h2>
+      <p class="section-body reveal">This application is developed and used in full accordance with Etsy's API Terms of Service and Developer policies.</p>
+
+      <ul class="compliance-list">
+        <li class="reveal"><strong style="color:var(--gold-light)">No automated publishing</strong> — All listings are created as drafts. The seller manually reviews and publishes every listing on the Etsy platform.</li>
+        <li class="reveal"><strong style="color:var(--gold-light)">Single-shop, personal use</strong> — The API key is used solely for the HouseofDiams shop (etsy.com/shop/HouseofDiams). It is not shared, licensed, or used to manage any other seller's shop.</li>
+        <li class="reveal"><strong style="color:var(--gold-light)">Accurate product data</strong> — All listings reflect real, IGI-certified diamonds with accurate carat, cut, color, clarity, and certificate numbers. No misleading content is generated.</li>
+        <li class="reveal"><strong style="color:var(--gold-light)">No scraping or unauthorized access</strong> — The tool only writes listing data to the shop owner's own account using authenticated API calls.</li>
+        <li class="reveal"><strong style="color:var(--gold-light)">No resale or redistribution</strong> — This tool is not sold, licensed, or made available to any other party. It exists solely to improve the operational efficiency of one shop.</li>
+        <li class="reveal"><strong style="color:var(--gold-light)">Rate limit compliance</strong> — All API calls are structured to respect Etsy's published rate limits.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <p class="section-label reveal">About</p>
+      <h2 class="section-title reveal">HouseofDiams</h2>
+
+      <div class="about-grid">
+        <div>
+          <p class="section-body reveal" style="max-width:100%">HouseofDiams is an Etsy shop specializing in IGI-certified, CVD lab-grown loose diamonds and fine gold jewelry. Based in the diamond hub of Surat, India, the shop serves customers across the United States, United Kingdom, Australia, and Canada.</p>
+          <br/>
+          <p class="section-body reveal" style="max-width:100%">This listing management tool was built to handle the technical and repetitive work of creating consistent, high-quality Etsy listings — allowing the seller to focus on sourcing exceptional diamonds and serving customers.</p>
+        </div>
+        <div>
+          <div class="about-stat reveal">
+            <div class="num">100%</div>
+            <p>IGI Certified diamonds — every stone verified</p>
+          </div>
+          <div class="about-stat reveal">
+            <div class="num">CVD</div>
+            <p>Chemical Vapor Deposition — premium lab-grown method</p>
+          </div>
+          <div class="about-stat reveal">
+            <div class="num">4</div>
+            <p>Markets served — USA, UK, Australia, Canada</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>HouseofDiams &nbsp;◆&nbsp; <a href="https://www.etsy.com/shop/HouseofDiams" target="_blank">etsy.com/shop/HouseofDiams</a> &nbsp;◆&nbsp; Surat, India</p>
+    <p style="margin-top:0.5rem">This tool is for private, single-shop use only. Not a public product or service.</p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
